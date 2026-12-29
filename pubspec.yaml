@@ -1,11 +1,18 @@
 name: flutter_base_logger
-description: "A Flutter logger"
-version: 0.0.2
+description: "A Flutter debug logger with console logging, in-app log viewer, network request recording, floating overlay and JSON tree view."
+version: 0.0.3
 homepage: https://github.com/zenganiu/flutter_base_logger
+repository: https://github.com/zenganiu/flutter_base_logger
+topics:
+  - logger
+  - logging
+  - network
+  - debug
+  - overlay
 
 environment:
   sdk: ^3.8.1
-  flutter: ">=1.17.0"
+  flutter: ">=3.32.0"
 
 dependencies:
   flutter:
