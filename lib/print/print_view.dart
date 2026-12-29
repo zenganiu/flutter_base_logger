@@ -68,7 +68,7 @@ class _PrintViewState extends State<PrintView> {
         onPressed: () {
           if (_goDown) {
             _scrollController.animateTo(
-              _scrollController.position.maxScrollExtent * 2,
+              _scrollController.position.maxScrollExtent,
               curve: Curves.easeOut,
               duration: const Duration(milliseconds: 300),
             );

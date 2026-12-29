@@ -53,13 +53,10 @@ class _NetViewState extends State<NetView> {
               builder: (context, value, child) {
                 List<NetEntity> logs = NetEntity.list;
                 if (!selectTypes.contains(NetEntity.all)) {
-                  logs = NetEntity.list.where((test) {
-                    return selectTypes.contains(test.type.tabFlag()) && test.contains(_keyword);
-                  }).toList();
-                } else if (_keyword.isNotEmpty) {
-                  logs = NetEntity.list.where((test) {
-                    return test.contains(_keyword);
-                  }).toList();
+                  logs = logs.where((e) => selectTypes.contains(e.type.tabFlag())).toList();
+                }
+                if (_keyword.isNotEmpty) {
+                  logs = logs.where((e) => e.contains(_keyword)).toList();
                 }
 
                 final len = logs.length;
@@ -84,7 +81,7 @@ class _NetViewState extends State<NetView> {
         onPressed: () {
           if (_goDown) {
             _scrollController.animateTo(
-              _scrollController.position.maxScrollExtent * 2,
+              _scrollController.position.maxScrollExtent,
               curve: Curves.easeOut,
               duration: const Duration(milliseconds: 300),
             );

@@ -52,7 +52,7 @@ class Logger {
   /// [title] 标题
   /// [hasPrintLog] 是否打印日志
   /// [hasWriteLog] 是否写入日志
-  static void info(Object message, {String title = '', bool hasPrintLog = true, hasWriteLog = true}) {
+  static void info(Object message, {String title = '', bool hasPrintLog = true, bool hasWriteLog = true}) {
     _Logger.info(message, title: title, hasPrintLog: hasPrintLog, hasWriteLog: hasWriteLog);
   }
 
@@ -62,7 +62,7 @@ class Logger {
   /// [title] 标题
   /// [hasPrintLog] 是否打印日志
   /// [hasWriteLog] 是否写入日志
-  static void debug(Object message, {String title = '', bool hasPrintLog = true, hasWriteLog = true}) {
+  static void debug(Object message, {String title = '', bool hasPrintLog = true, bool hasWriteLog = true}) {
     _Logger.debug(message, title: title, hasPrintLog: hasPrintLog, hasWriteLog: hasWriteLog);
   }
 
@@ -72,7 +72,7 @@ class Logger {
   /// [title] 标题
   /// [hasPrintLog] 是否打印日志
   /// [hasWriteLog] 是否写入日志
-  static void warn(Object message, {String title = '', bool hasPrintLog = true, hasWriteLog = true}) {
+  static void warn(Object message, {String title = '', bool hasPrintLog = true, bool hasWriteLog = true}) {
     _Logger.warn(message, title: title, hasPrintLog: hasPrintLog, hasWriteLog: hasWriteLog);
   }
 
@@ -82,7 +82,7 @@ class Logger {
   /// [title] 标题
   /// [hasPrintLog] 是否打印日志
   /// [hasWriteLog] 是否写入日志
-  static void error(Object message, {String title = '', bool hasPrintLog = true, hasWriteLog = true}) {
+  static void error(Object message, {String title = '', bool hasPrintLog = true, bool hasWriteLog = true}) {
     _Logger.error(message, title: title, hasPrintLog: hasPrintLog, hasWriteLog: hasWriteLog);
   }
 
@@ -96,7 +96,6 @@ class Logger {
   /// [responseBody] 响应数据
   /// [spendTime] 花费时间
   /// [statusCode] 请求状态码
-  /// [showDetail] 是否展开
   /// [hasPrintNet] 是否打印日志
   /// [hasWriteNet] 是否写入日志
   static void net({
@@ -107,8 +106,7 @@ class Logger {
     Object parameters = '',
     Object responseBody = '',
     int spendTime = 0,
-    int statusCode = 100,
-    bool showDetail = false,
+    int statusCode = 0,
     bool? hasPrintNet = true,
     bool? hasWriteNet = true,
   }) {
@@ -121,7 +119,6 @@ class Logger {
       responseBody: responseBody,
       spendTime: spendTime,
       statusCode: statusCode,
-      showDetail: showDetail,
       hasPrintNet: hasPrintNet,
       hasWriteNet: hasWriteNet,
     );
@@ -172,7 +169,7 @@ class _Logger {
     NetEntity.clear();
   }
 
-  static void debug(Object message, {String title = '', bool hasPrintLog = true, hasWriteLog = true}) {
+  static void debug(Object message, {String title = '', bool hasPrintLog = true, bool hasWriteLog = true}) {
     if (Logger.enabled) {
       PrintEntity.add(
         type: PrintType.debug,
@@ -184,7 +181,7 @@ class _Logger {
     }
   }
 
-  static void info(Object message, {String title = '', bool hasPrintLog = true, hasWriteLog = true}) {
+  static void info(Object message, {String title = '', bool hasPrintLog = true, bool hasWriteLog = true}) {
     if (Logger.enabled) {
       PrintEntity.add(
         type: PrintType.info,
@@ -196,7 +193,7 @@ class _Logger {
     }
   }
 
-  static void warn(Object message, {String title = '', bool hasPrintLog = true, hasWriteLog = true}) {
+  static void warn(Object message, {String title = '', bool hasPrintLog = true, bool hasWriteLog = true}) {
     if (Logger.enabled) {
       PrintEntity.add(
         type: PrintType.warn,
@@ -208,7 +205,7 @@ class _Logger {
     }
   }
 
-  static void error(Object message, {String title = '', bool hasPrintLog = true, hasWriteLog = true}) {
+  static void error(Object message, {String title = '', bool hasPrintLog = true, bool hasWriteLog = true}) {
     if (Logger.enabled) {
       PrintEntity.add(
         type: PrintType.error,
@@ -228,8 +225,7 @@ class _Logger {
     Object parameters = '',
     Object responseBody = '',
     int spendTime = 0,
-    int statusCode = 100,
-    bool showDetail = false,
+    int statusCode = 0,
     bool? hasPrintNet = true,
     bool? hasWriteNet = true,
   }) {
@@ -244,7 +240,6 @@ class _Logger {
         responseBody: Helper.convertJsonString(responseBody),
         spendTime: spendTime,
         statusCode: statusCode,
-        showDetail: showDetail,
         hasPrintNet: hasPrintNet,
         hasWriteNet: hasWriteNet,
       );

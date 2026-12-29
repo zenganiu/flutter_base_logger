@@ -8,12 +8,10 @@ import 'package:flutter_base_logger/util/logger.dart';
 class PrintEntity {
   static final List<PrintEntity> list = [];
   static final ValueNotifier<int> length = ValueNotifier(0);
-  static final Map<Object, Object> _map = {};
 
   /// 清空log日志
   static void clear() {
     list.clear();
-    _map.clear();
     length.value = 0;
   }
 
@@ -43,7 +41,6 @@ class PrintEntity {
       title: title,
       content: content.toString(),
       startTime: DateTime.now(),
-      showDetail: false,
     );
 
     if (hasWriteLog == true && Logger.config.hasWriteLog) {
@@ -56,7 +53,7 @@ class PrintEntity {
       final StringBuffer sb = StringBuffer();
       sb.writeln("${logEntity.type.printFlag()}[${logEntity.startTime.toString()}][${Helper.getNavigationFile()}]");
       if (logEntity.title.isNotEmpty) sb.writeln(title);
-      sb.writeln("\nData:${Helper.convertJsonString(content)}");
+      sb.writeln("\nData:${Helper.convertJsonString(logEntity.content)}");
       log(sb.toString());
     }
   }
@@ -73,27 +70,13 @@ class PrintEntity {
   /// 时间
   final DateTime startTime;
 
-  /// 是否显示详情
-  final bool showDetail;
-
   /// 初始化
   const PrintEntity({
     required this.type,
     required this.title,
     required this.content,
     required this.startTime,
-    required this.showDetail,
   });
-
-  PrintEntity copyWith({PrintType? type, String? title, String? content, DateTime? startTime, bool? showDetail}) {
-    return PrintEntity(
-      type: type ?? this.type,
-      title: title ?? this.title,
-      content: content ?? this.content,
-      startTime: startTime ?? this.startTime,
-      showDetail: showDetail ?? this.showDetail,
-    );
-  }
 
   /// 关键字搜索
   bool contains(String keyword) {
