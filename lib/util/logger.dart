@@ -96,7 +96,6 @@ class Logger {
   /// [responseBody] 响应数据
   /// [spendTime] 花费时间
   /// [statusCode] 请求状态码
-  /// [showDetail] 是否展开
   /// [hasPrintNet] 是否打印日志
   /// [hasWriteNet] 是否写入日志
   static void net({
@@ -108,7 +107,6 @@ class Logger {
     Object responseBody = '',
     int spendTime = 0,
     int statusCode = 0,
-    bool showDetail = false,
     bool? hasPrintNet = true,
     bool? hasWriteNet = true,
   }) {
@@ -121,7 +119,6 @@ class Logger {
       responseBody: responseBody,
       spendTime: spendTime,
       statusCode: statusCode,
-      showDetail: showDetail,
       hasPrintNet: hasPrintNet,
       hasWriteNet: hasWriteNet,
     );
@@ -229,7 +226,6 @@ class _Logger {
     Object responseBody = '',
     int spendTime = 0,
     int statusCode = 0,
-    bool showDetail = false,
     bool? hasPrintNet = true,
     bool? hasWriteNet = true,
   }) {
@@ -244,7 +240,6 @@ class _Logger {
         responseBody: Helper.convertJsonString(responseBody),
         spendTime: spendTime,
         statusCode: statusCode,
-        showDetail: showDetail,
         hasPrintNet: hasPrintNet,
         hasWriteNet: hasWriteNet,
       );

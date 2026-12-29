@@ -11,22 +11,23 @@ class NetEntity {
   static final List<String> types = [all];
   static final ValueNotifier<int> typeLength = ValueNotifier(1);
 
-  NetType type;
+  /// 网络类型
+  final NetType type;
 
   /// 接口名称
   final String api;
 
   /// 请求url
-  String url;
+  final String url;
 
   /// 请求头
-  String headers;
+  final String headers;
 
   /// 请求方法
-  String method;
+  final String method;
 
   /// 请求参数
-  String parameters;
+  final String parameters;
 
   /// 响应体
   final String responseBody;
@@ -35,13 +36,10 @@ class NetEntity {
   final DateTime startTime;
 
   /// 请求状态码
-  int statusCode;
-
-  /// 是否显示详情
-  bool showDetail;
+  final int statusCode;
 
   /// 消耗时间： 毫秒
-  int spendTime = 0;
+  final int spendTime;
 
   NetEntity({
     this.type = NetType.http,
@@ -54,7 +52,6 @@ class NetEntity {
     required this.startTime,
     this.spendTime = 0,
     this.statusCode = 0,
-    this.showDetail = false,
   });
 
   /// 关键字搜索
@@ -85,7 +82,6 @@ class NetEntity {
     String responseBody = '',
     int spendTime = 0,
     int statusCode = 0,
-    bool showDetail = false,
     bool? hasPrintNet,
     bool? hasWriteNet,
   }) {
@@ -99,7 +95,6 @@ class NetEntity {
       responseBody: responseBody,
       spendTime: spendTime,
       statusCode: statusCode,
-      showDetail: showDetail,
       startTime: DateTime.now(),
     );
 

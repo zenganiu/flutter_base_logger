@@ -127,7 +127,6 @@ Navigator.push(
 | `responseBody` | `Object` | `''` | 响应体，Map 或 JSON 字符串均可 |
 | `spendTime` | `int` | `0` | 耗时（毫秒） |
 | `statusCode` | `int` | `0` | HTTP 状态码，`0` 表示未知 |
-| `showDetail` | `bool` | `false` | 是否默认展开详情 |
 | `hasPrintNet` | `bool?` | `true` | 本次是否打印到控制台 |
 | `hasWriteNet` | `bool?` | `true` | 本次是否写入记录 |
 

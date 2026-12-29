@@ -2,25 +2,22 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_base_logger/page/logger_list_page.dart';
 
-var _hasShowLogPage = false;
-
 class DOverlayDebugView extends StatefulWidget {
-  static var isShow = false;
+  static bool isShow = false;
+  static bool _hasShowLogPage = false;
   final Offset offset;
   final double height;
-  final OverlayEntry? overlayEntry;
 
-  const DOverlayDebugView({super.key, this.offset = const Offset(0, 300), this.height = 50, this.overlayEntry});
+  const DOverlayDebugView({super.key, this.offset = const Offset(0, 300), this.height = 50});
 
   static void show({required BuildContext context}) {
     if (DOverlayDebugView.isShow || kReleaseMode) {
       return;
     }
     var overlayState = Overlay.of(context);
-    late OverlayEntry overlayEntry;
-    overlayEntry = OverlayEntry(
+    final overlayEntry = OverlayEntry(
       builder: (context) {
-        return DOverlayDebugView(overlayEntry: overlayEntry);
+        return const DOverlayDebugView();
       },
     );
 
@@ -36,14 +33,12 @@ class DOverlayDebugView extends StatefulWidget {
 class _DOverlayDebugViewState extends State<DOverlayDebugView> {
   late Offset _offset;
   late double _height;
-  late OverlayEntry? _overlayEntry;
 
   @override
   void initState() {
     super.initState();
     _offset = widget.offset;
     _height = widget.height;
-    _overlayEntry = widget.overlayEntry;
   }
 
   @override
@@ -58,13 +53,11 @@ class _DOverlayDebugViewState extends State<DOverlayDebugView> {
             onPanDown: (details) {
               _offset = details.globalPosition - Offset(_height / 2, _height / 2);
               setState(() {});
-              _overlayEntry?.markNeedsBuild();
             },
             onPanUpdate: (DragUpdateDetails details) {
               ///根据触摸修改悬浮控件偏移
               _offset = _offset + details.delta;
               setState(() {});
-              _overlayEntry?.markNeedsBuild();
             },
             onPanEnd: (details) {
               double dx = 0;
@@ -84,7 +77,6 @@ class _DOverlayDebugViewState extends State<DOverlayDebugView> {
 
               _offset = Offset(dx, dy);
               setState(() {});
-              _overlayEntry?.markNeedsBuild();
             },
             child: Opacity(
               opacity: 0.9,
@@ -99,8 +91,8 @@ class _DOverlayDebugViewState extends State<DOverlayDebugView> {
                 child: TextButton(
                   child: const Icon(Icons.bug_report, color: Colors.red),
                   onPressed: () async {
-                    if (_hasShowLogPage) return;
-                    _hasShowLogPage = true;
+                    if (DOverlayDebugView._hasShowLogPage) return;
+                    DOverlayDebugView._hasShowLogPage = true;
                     await Navigator.push(
                       context,
                       MaterialPageRoute(
@@ -109,7 +101,7 @@ class _DOverlayDebugViewState extends State<DOverlayDebugView> {
                         },
                       ),
                     );
-                    _hasShowLogPage = false;
+                    DOverlayDebugView._hasShowLogPage = false;
                   },
                 ),
               ),
