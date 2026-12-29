@@ -1,14 +1,13 @@
 import 'dart:developer';
 
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_base_logger/net/net_type.dart';
 import 'package:flutter_base_logger/util/logger.dart';
 
-class NetEntity extends ChangeNotifier {
+class NetEntity {
   static const all = "All";
   static final List<NetEntity> list = [];
   static final ValueNotifier<int> length = ValueNotifier(0);
-  static final Map<String, NetEntity> _map = {};
   static final List<String> types = [all];
   static final ValueNotifier<int> typeLength = ValueNotifier(1);
 
@@ -54,7 +53,7 @@ class NetEntity extends ChangeNotifier {
     this.responseBody = '',
     required this.startTime,
     this.spendTime = 0,
-    this.statusCode = 100,
+    this.statusCode = 0,
     this.showDetail = false,
   });
 
@@ -71,8 +70,8 @@ class NetEntity extends ChangeNotifier {
     sb.writeln("Start: $startTime");
     sb.writeln("Spend: $spendTime ms");
     sb.writeln("Headers: $headers");
-    sb.writeln("Request: $responseBody");
-    sb.writeln("Response: $parameters");
+    sb.writeln("Request: $parameters");
+    sb.writeln("Response: $responseBody");
     return sb.toString();
   }
 
@@ -85,7 +84,7 @@ class NetEntity extends ChangeNotifier {
     String parameters = '',
     String responseBody = '',
     int spendTime = 0,
-    int statusCode = 100,
+    int statusCode = 0,
     bool showDetail = false,
     bool? hasPrintNet,
     bool? hasWriteNet,
@@ -104,15 +103,17 @@ class NetEntity extends ChangeNotifier {
       startTime: DateTime.now(),
     );
 
-    //
     if (hasWriteNet == true && Logger.config.hasWriteNet) {
+      final typeFlag = net.type.tabFlag();
+      if (!types.contains(typeFlag)) {
+        types.add(typeFlag);
+        typeLength.value++;
+      }
       list.add(net);
-      _map[api] = net;
       _clearWhenTooMuch();
       length.value++;
     }
 
-    //
     if (hasPrintNet == true && Logger.config.hasPrintNet) {
       final StringBuffer sb = StringBuffer();
       sb.writeln('${net.type.printFlag()}[${net.startTime}] [$method]${net.api}');
@@ -122,9 +123,6 @@ class NetEntity extends ChangeNotifier {
       log(sb.toString());
     }
   }
-
-  ///
-  static void netRequest() {}
 
   /// 日志条数判断，超限制清除多余
   static void _clearWhenTooMuch() {
@@ -136,7 +134,10 @@ class NetEntity extends ChangeNotifier {
   /// 清除接口日志
   static void clear() {
     list.clear();
-    _map.clear();
+    types
+      ..clear()
+      ..add(all);
+    typeLength.value = 1;
     length.value = 0;
   }
 }

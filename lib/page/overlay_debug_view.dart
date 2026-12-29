@@ -12,14 +12,15 @@ class DOverlayDebugView extends StatefulWidget {
 
   const DOverlayDebugView({super.key, this.offset = const Offset(0, 300), this.height = 50, this.overlayEntry});
 
-  static show({required BuildContext context}) {
+  static void show({required BuildContext context}) {
     if (DOverlayDebugView.isShow || kReleaseMode) {
       return;
     }
     var overlayState = Overlay.of(context);
-    final overlayEntry = OverlayEntry(
+    late OverlayEntry overlayEntry;
+    overlayEntry = OverlayEntry(
       builder: (context) {
-        return const DOverlayDebugView();
+        return DOverlayDebugView(overlayEntry: overlayEntry);
       },
     );
 
@@ -85,8 +86,6 @@ class _DOverlayDebugViewState extends State<DOverlayDebugView> {
               setState(() {});
               _overlayEntry?.markNeedsBuild();
             },
-            onLongPress: _longPress,
-            onTap: () {},
             child: Opacity(
               opacity: 0.9,
               child: Container(
@@ -120,6 +119,4 @@ class _DOverlayDebugViewState extends State<DOverlayDebugView> {
       ],
     );
   }
-
-  _longPress() {}
 }

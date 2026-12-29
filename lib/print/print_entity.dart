@@ -8,12 +8,10 @@ import 'package:flutter_base_logger/util/logger.dart';
 class PrintEntity {
   static final List<PrintEntity> list = [];
   static final ValueNotifier<int> length = ValueNotifier(0);
-  static final Map<Object, Object> _map = {};
 
   /// 清空log日志
   static void clear() {
     list.clear();
-    _map.clear();
     length.value = 0;
   }
 
