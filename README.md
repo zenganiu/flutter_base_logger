@@ -25,7 +25,7 @@
 
 ```yaml
 dependencies:
-  flutter_base_logger: ^0.0.2
+  flutter_base_logger: ^0.0.3
 ```
 
 ## 快速上手
